@@ -9,6 +9,7 @@ import 'screens/auth_screen.dart';
 import 'screens/notes_list_screen.dart';
 import 'screens/add_edit_note_screen.dart';
 import 'screens/settings_screen.dart';
+import 'screens/register_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +38,7 @@ class RootApp extends StatelessWidget {
             routes: {
               '/': (_) => const SplashScreen(),
               '/auth': (_) => const AuthScreen(),
+              '/register': (_) => const RegisterPage(),
               '/notes': (_) => const NotesListScreen(),
               '/addEdit': (_) => const AddEditNoteScreen(),
               '/settings': (_) => const SettingsScreen(),

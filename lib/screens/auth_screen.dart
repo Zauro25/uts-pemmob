@@ -9,7 +9,27 @@ class AuthScreen extends StatefulWidget {
   State<AuthScreen> createState() => _AuthScreenState();
 }
 
-class _AuthScreenState extends State<AuthScreen> {
+class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateMixin {
+    late AnimationController _btnController;
+    late Animation<double> _btnScaleAnim;
+    @override
+    void initState() {
+      super.initState();
+      _btnController = AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 120),
+        lowerBound: 0.95,
+        upperBound: 1.0,
+        value: 1.0,
+      );
+      _btnScaleAnim = _btnController;
+    }
+
+    @override
+    void dispose() {
+      _btnController.dispose();
+      super.dispose();
+    }
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _authService = AuthService();
@@ -20,8 +40,9 @@ class _AuthScreenState extends State<AuthScreen> {
     await _authAction(() => _authService.login(_emailController.text.trim(), _passwordController.text.trim()));
   }
 
-  Future<void> _register() async {
-    await _authAction(() => _authService.register(_emailController.text.trim(), _passwordController.text.trim()));
+
+  void _goToRegister() {
+    Navigator.pushNamed(context, '/register');
   }
 
   Future<void> _authAction(Future<User?> Function() action) async {
@@ -87,30 +108,37 @@ class _AuthScreenState extends State<AuthScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: _loading ? null : _login,
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: const Color(0xFF1E88E5),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: GestureDetector(
+                      onTapDown: (_) => _btnController.reverse(),
+                      onTapUp: (_) => _btnController.forward(),
+                      onTapCancel: () => _btnController.forward(),
+                      onTap: _loading ? null : _login,
+                      child: ScaleTransition(
+                        scale: _btnScaleAnim,
+                        child: ElevatedButton(
+                          onPressed: _loading ? null : _login,
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            backgroundColor: const Color(0xFF1E88E5),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                          child: _loading
+                              ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                              : const Text('Login', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                        ),
                       ),
-                      child: _loading
-                          ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                          : const Text('Login', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: _loading ? null : _register,
+                      onPressed: _loading ? null : _goToRegister,
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         side: const BorderSide(color: Color(0xFF42A5F5)),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
-                      child: _loading
-                          ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Text('Register', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF42A5F5))),
+                      child: const Text('Register', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF42A5F5))),
                     ),
                   ),
                 ],

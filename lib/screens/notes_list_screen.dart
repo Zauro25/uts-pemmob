@@ -62,7 +62,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
             ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.pushNamed(context, '/addEdit'),
-        label: const Text('+ Tambah'),
+        label: const Text('+ Tambah', style: TextStyle(color: Colors.white)),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
