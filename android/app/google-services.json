@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "56487098498",
+    "project_id": "utspemmob-eb5f4",
+    "storage_bucket": "utspemmob-eb5f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:56487098498:android:d41e649215c299f6579c9b",
+        "android_client_info": {
+          "package_name": "com.pemmob.uts"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "56487098498-9o459899ufnqje2a8bd29bedhcrr2anq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzwTvyRvbGVSmetfWHPWBSw9r9EGabAOY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "56487098498-9o459899ufnqje2a8bd29bedhcrr2anq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
